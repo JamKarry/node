@@ -2,11 +2,16 @@ import express from 'express'
 import path from 'path'
 import { fileURLToPath } from 'url'
 import * as https from 'https'
+import { injectSpeedInsights } from '@vercel/speed-insights'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
 const app = express()
+
+// Enable Vercel Speed Insights for performance monitoring
+// This injects the Speed Insights tracking script into responses
+injectSpeedInsights()
 
 function setCORS(req: express.Request, res: express.Response) {
   const reqHeaders = req.headers['access-control-request-headers']
